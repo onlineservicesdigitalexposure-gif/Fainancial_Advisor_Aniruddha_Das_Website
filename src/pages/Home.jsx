@@ -23,6 +23,7 @@ import { SectionHeader } from '../components/ui/SectionPrimitives';
 import { WealthSlider, CorpusDonutChart } from '../components/calculators/CalculatorWidgets';
 import CredentialsShowcase from '../components/ui/CredentialsShowcase';
 import SipCampaignGallery from '../components/ui/SipCampaignGallery';
+import { BrandMark } from '../components/ui/BrandLogo';
 
 const PILLAR_CARDS = [
   {
@@ -199,16 +200,19 @@ export default function Home() {
           >
             <div className="pointer-events-none absolute top-0 right-8 left-8 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <div>
-                <span className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-gold-light">
-                  Compounding Architecture
-                </span>
-                <h2 className="mt-0.5 font-serif text-xl font-semibold text-white">
-                  {ADVISOR_DATA.brandName} • Advisory Trajectory
-                </h2>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <BrandMark className="h-10 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]" />
+                <div>
+                  <span className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-gold-light">
+                    Compounding Architecture
+                  </span>
+                  <h2 className="mt-0.5 font-serif text-lg font-semibold text-white sm:text-xl">
+                    {ADVISOR_DATA.brandName} • Advisory Trajectory
+                  </h2>
+                </div>
               </div>
-              <span className="rounded-md border border-gold/35 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold-light">
+              <span className="shrink-0 rounded-md border border-gold/35 bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold-light">
                 {activeBar.year}
               </span>
             </div>

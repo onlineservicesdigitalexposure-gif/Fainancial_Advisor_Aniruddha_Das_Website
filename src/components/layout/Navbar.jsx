@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ADVISOR_DATA } from '../../data/advisorData';
+import BrandLogo from '../ui/BrandLogo';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -48,23 +49,10 @@ export default function Navbar() {
       <div className="mx-auto flex h-[74px] max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-3.5"
+          className="group inline-flex items-center"
           aria-label="Aniruddha Das Financial Advisor Home"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] border-[1.5px] border-gold bg-gradient-to-br from-navy to-navy-mid font-serif text-xl font-bold tracking-wider text-gold-light shadow-[0_4px_12px_rgba(11,25,44,0.16)]"
-          >
-            AD
-          </span>
-          <span className="flex flex-col">
-            <span className="font-serif text-[1.32rem] font-bold leading-tight text-navy">
-              {ADVISOR_DATA.brandName}
-            </span>
-            <span className="mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.09em] text-slate-500">
-              {ADVISOR_DATA.subtitle}
-            </span>
-          </span>
+          <BrandLogo variant="light" size="md" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">

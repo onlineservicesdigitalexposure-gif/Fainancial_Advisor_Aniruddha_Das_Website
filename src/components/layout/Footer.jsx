@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, ShieldCheck, Award } from 'lucide-react';
 import { ADVISOR_DATA } from '../../data/advisorData';
+import BrandLogo from '../ui/BrandLogo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -9,22 +10,13 @@ export default function Footer() {
     <footer className="mt-auto border-t-2 border-gold bg-navy-deep text-slate-200/80">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 pt-12 pb-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.45fr_0.85fr_0.95fr_1.3fr] lg:pt-16 lg:pb-12">
         <div>
-          <div className="mb-4 inline-flex items-center gap-3.5">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] border-[1.5px] border-gold bg-gradient-to-br from-navy to-navy-mid font-serif text-xl font-bold text-gold-light"
-            >
-              AD
-            </span>
-            <span className="flex flex-col">
-              <span className="font-serif text-[1.32rem] font-bold leading-tight text-white">
-                {ADVISOR_DATA.brandName}
-              </span>
-              <span className="mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.09em] text-gold-light">
-                {ADVISOR_DATA.subtitle}
-              </span>
-            </span>
-          </div>
+          <Link
+            to="/"
+            className="group mb-4 inline-flex items-center"
+            aria-label="Aniruddha Das Financial Advisor Home"
+          >
+            <BrandLogo variant="dark" size="md" />
+          </Link>
 
           <p className="mb-2 font-serif text-base italic text-gold-light">
             “{ADVISOR_DATA.tagline}”
