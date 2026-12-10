@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B192C;
+  --color-navy-deep: #07111F;
+  --color-navy-mid: #132743;
+  --color-slate-secondary: #1E293B;
+  --color-gold: #C59B27;
+  --color-gold-light: #E5C158;
+  --color-background-light: #F8FAFC;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.navy-architectural-bg {
+  background-color: #0B192C;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(30, 41, 59, 0.65) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Custom Range Slider Styling */
+input[type="range"].wealth-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].wealth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0B192C;
+  border: 2.5px solid #C59B27;
+  box-shadow: 0 2px 8px rgba(11, 25, 44, 0.28);
+  cursor: grab;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].wealth-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #132743;
+}
+
+input[type="range"].wealth-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0B192C;
+  border: 2.5px solid #C59B27;
+  box-shadow: 0 2px 8px rgba(11, 25, 44, 0.28);
+  cursor: grab;
+}
