@@ -9,9 +9,12 @@ import {
   Send,
   ShieldCheck,
   Navigation,
+  ZoomIn,
+  Download,
 } from 'lucide-react';
-import { ADVISOR_DATA } from '../data/advisorData';
+import { ADVISOR_DATA, VISITING_CARD_ASSET } from '../data/advisorData';
 import { PageBanner } from '../components/ui/SectionPrimitives';
+import ImageLightbox from '../components/ui/ImageLightbox';
 
 const INTEREST_OPTIONS = [
   'PMS',
@@ -39,6 +42,7 @@ export default function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [cardPreviewIdx, setCardPreviewIdx] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -161,7 +165,7 @@ export default function Contact() {
                     Credentials
                   </div>
                   <div className="text-sm text-slate-600">
-                    AMFI Registered MFD (ARN {ADVISOR_DATA.arnAllottedYear} • NISM) • Udyam:{' '}
+                    AMFI Registered MFD ({ADVISOR_DATA.arnNumber} • NISM) • Udyam:{' '}
                     {ADVISOR_DATA.udyamNumber}
                   </div>
                 </div>
@@ -197,6 +201,41 @@ export default function Contact() {
                   <ExternalLink size={14} />
                 </a>
               </div>
+            </div>
+
+            {/* Official Digital Visiting Card */}
+            <div className="mt-6 border-t border-slate-200 pt-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Official Digital Visiting Card
+                </span>
+                <a
+                  href={VISITING_CARD_ASSET.image}
+                  download={VISITING_CARD_ASSET.downloadName}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-navy transition-colors hover:text-gold"
+                >
+                  <Download size={13} className="text-gold" />
+                  <span>Save Card</span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setCardPreviewIdx(0)}
+                aria-label="Inspect Aniruddha Das Official Visiting Card"
+                className="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:border-gold/70 hover:shadow-md focus:outline-none"
+              >
+                <img
+                  src={VISITING_CARD_ASSET.image}
+                  alt={VISITING_CARD_ASSET.alt}
+                  loading="lazy"
+                  className="aspect-[1066/618] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+                <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-navy/90 px-2.5 py-1 text-[0.7rem] font-semibold text-gold-light shadow-md">
+                  <ZoomIn size={13} />
+                  <span>Zoom Card</span>
+                </span>
+              </button>
             </div>
           </div>
 
@@ -270,7 +309,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     required
-                    placeholder="e.g., Subhajit Chatterjee"
+                    placeholder="e.g., Suman Bar"
                     className="w-full rounded-lg border border-slate-300 bg-background-light px-3.5 py-2.5 text-sm text-navy transition-colors focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20 focus:outline-none"
                     value={formData.name}
                     onChange={handleChange}
@@ -452,6 +491,13 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        items={[VISITING_CARD_ASSET]}
+        activeIndex={cardPreviewIdx}
+        onClose={() => setCardPreviewIdx(null)}
+        onChangeIndex={setCardPreviewIdx}
+      />
     </div>
   );
 }

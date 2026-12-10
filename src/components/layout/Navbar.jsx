@@ -35,7 +35,7 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 px-4 py-1.5 sm:px-6">
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-gold-light" />
-            <span>AMFI Registered (ARN {ADVISOR_DATA.arnAllottedYear} • NISM)</span>
+            <span>AMFI Registered ({ADVISOR_DATA.arnNumber} • NISM)</span>
           </span>
           <span className="text-gold/70" aria-hidden="true">•</span>
           <span>Est. {ADVISOR_DATA.establishedYear}</span>

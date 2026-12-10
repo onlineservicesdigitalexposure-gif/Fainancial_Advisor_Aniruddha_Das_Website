@@ -37,7 +37,7 @@ export default function Footer() {
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-md border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold-light">
               <ShieldCheck size={14} />
-              ARN {ADVISOR_DATA.arnAllottedYear} • NISM
+              {ADVISOR_DATA.arnNumber} • NISM
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-md border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold-light">
               <Award size={14} />

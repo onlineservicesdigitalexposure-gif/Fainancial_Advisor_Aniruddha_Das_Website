@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight, Globe, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Globe, ShieldAlert, ZoomIn } from 'lucide-react';
 import { SOLUTIONS } from '../data/advisorData';
 import { PageBanner, SectionHeader } from '../components/ui/SectionPrimitives';
+import SipCampaignGallery from '../components/ui/SipCampaignGallery';
+import ImageLightbox from '../components/ui/ImageLightbox';
 
 const CATEGORY_TABS = [
   { id: 'all', label: 'All Solutions' },
@@ -15,11 +17,28 @@ const CATEGORY_TABS = [
 
 export default function Services() {
   const [selectedTab, setSelectedTab] = useState('all');
+  const [lightboxIdx, setLightboxIdx] = useState(null);
 
-  const visibleSolutions =
-    selectedTab === 'all'
-      ? SOLUTIONS
-      : SOLUTIONS.filter((s) => s.id === selectedTab);
+  const visibleSolutions = useMemo(
+    () =>
+      selectedTab === 'all'
+        ? SOLUTIONS
+        : SOLUTIONS.filter((s) => s.id === selectedTab),
+    [selectedTab]
+  );
+
+  const lightboxItems = useMemo(
+    () =>
+      visibleSolutions.map((sol) => ({
+        image: sol.image,
+        alt: sol.imageAlt,
+        badge: sol.category,
+        title: sol.title,
+        subtitle: `Minimum: ${sol.minimumInvestment} • Horizon: ${sol.recommendedHorizon}`,
+        description: sol.shortDesc,
+      })),
+    [visibleSolutions]
+  );
 
   return (
     <div>
@@ -78,6 +97,30 @@ export default function Services() {
                   </h2>
                   <p className="mb-5 leading-relaxed text-slate-600">{sol.shortDesc}</p>
 
+                  {sol.image && (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx(idx)}
+                      aria-label={`Inspect ${sol.title} illustration`}
+                      className="group relative mb-6 block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-xl border border-gold/30 bg-navy-deep shadow-md focus:outline-none"
+                    >
+                      <img
+                        src={sol.image}
+                        alt={sol.imageAlt || sol.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-deep/85 via-navy-deep/35 to-transparent" />
+                      <span className="absolute bottom-3 left-3.5 rounded-md border border-gold/35 bg-navy/85 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-gold-light backdrop-blur-sm">
+                        {sol.category}
+                      </span>
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-gold/40 bg-navy/90 px-2.5 py-1 text-xs font-semibold text-gold-light opacity-90 shadow-md backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                        <ZoomIn size={13} />
+                        <span>Inspect Visual</span>
+                      </span>
+                    </button>
+                  )}
+
                   {sol.id === 'aif-gift' && (
                     <div className="mb-5 flex items-start gap-3 rounded-xl border border-gold/40 bg-navy/5 p-4">
                       <Globe size={18} className="mt-0.5 shrink-0 text-gold" />
@@ -107,7 +150,7 @@ export default function Services() {
                 </div>
 
                 {/* Mandate Spec & Request Portfolio Review CTA Box */}
-                <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-background-light p-6">
+                <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-background-light p-6 lg:sticky lg:top-28">
                   <div className="border-b border-slate-200 pb-3.5">
                     <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-slate-500">
                       Minimum Investment
@@ -152,6 +195,20 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      {/* SIP & Goal-Based Investor Awareness Visuals */}
+      {(selectedTab === 'all' || selectedTab === 'mutual-funds') && (
+        <section className="border-t border-slate-200 bg-background-light py-16 lg:py-20">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+            <SectionHeader
+              eyebrow="Mutual Funds & SIP Desk"
+              title="SIP & Goal-Based Investor Awareness"
+              description="Visual guides illustrating why starting SIPs early, preparing for retirement independence, and mapping life goals matter across market cycles."
+            />
+            <SipCampaignGallery />
+          </div>
+        </section>
+      )}
 
       {/* Compare Solutions Table */}
       <section className="border-t border-slate-200 bg-slate-100/80 py-16 lg:py-20">
@@ -199,6 +256,13 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        items={lightboxItems}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onChangeIndex={setLightboxIdx}
+      />
     </div>
   );
 }

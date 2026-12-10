@@ -21,6 +21,8 @@ import { ADVISOR_DATA, TRUST_METRICS, SOLUTIONS } from '../data/advisorData';
 import { calculateSIP, formatINR, formatINRCompact } from '../utils/finance';
 import { SectionHeader } from '../components/ui/SectionPrimitives';
 import { WealthSlider, CorpusDonutChart } from '../components/calculators/CalculatorWidgets';
+import CredentialsShowcase from '../components/ui/CredentialsShowcase';
+import SipCampaignGallery from '../components/ui/SipCampaignGallery';
 
 const PILLAR_CARDS = [
   {
@@ -139,7 +141,7 @@ export default function Home() {
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light">
               <ShieldCheck size={15} className="text-gold-light" />
-              <span>Trusted Since 2011 • NISM/ARN Certified</span>
+              <span>Trusted Since 2011 • AMFI {ADVISOR_DATA.arnNumber}</span>
             </div>
 
             <h1 className="mb-4 font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-[3.55rem]">
@@ -305,6 +307,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {PILLAR_CARDS.map((card, idx) => {
               const Icon = card.icon;
+              const matchedSolution = SOLUTIONS.find((sol) => sol.id === card.id);
               return (
                 <motion.div
                   key={card.id}
@@ -313,56 +316,73 @@ export default function Home() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   whileHover={{ y: -4 }}
-                  className="group flex flex-col justify-between gap-5 rounded-xl border border-slate-200 bg-white p-7 shadow-sm transition-shadow duration-200 hover:border-gold/60 hover:shadow-[0_16px_36px_-12px_rgba(11,25,44,0.14)]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow duration-200 hover:border-gold/60 hover:shadow-[0_16px_36px_-12px_rgba(11,25,44,0.14)]"
                 >
-                  <div>
-                    <div className="mb-3 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 rounded-md bg-gold/15 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-gold">
-                        <span>{card.order}</span>
-                        <span>•</span>
-                        <span>{card.tag}</span>
-                      </span>
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-navy/5 text-gold transition-colors group-hover:bg-navy group-hover:text-gold-light">
-                        <Icon size={20} />
-                      </span>
-                    </div>
-
-                    <h3 className="mb-2 font-serif text-2xl font-semibold text-navy">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-600">{card.summary}</p>
-                  </div>
-
-                  <div>
-                    <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-background-light p-4 sm:grid-cols-2">
-                      <div>
-                        <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-slate-500">
-                          Minimum Ticket
-                        </span>
-                        <span className="mt-0.5 block text-xs font-bold text-navy">
-                          {card.minimum}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-slate-500">
-                          Horizon
-                        </span>
-                        <span className="mt-0.5 block text-xs font-bold text-navy">
-                          {card.horizon}
-                        </span>
-                      </div>
-                    </div>
-
+                  {matchedSolution?.image && (
                     <Link
                       to={card.to}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy transition-colors group-hover:text-gold"
+                      className="relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-navy-deep"
+                      aria-label={`View ${card.title}`}
                     >
-                      <span>Explore Mandate Details</span>
-                      <ArrowRight
-                        size={15}
-                        className="text-gold transition-transform group-hover:translate-x-1"
+                      <img
+                        src={matchedSolution.image}
+                        alt={matchedSolution.imageAlt || card.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-deep/85 via-navy-deep/30 to-transparent" />
+                      <div className="absolute right-4 bottom-3 left-4 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 rounded-md border border-gold/40 bg-navy/85 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-widest text-gold-light backdrop-blur-sm">
+                          <span>{card.order}</span>
+                          <span>•</span>
+                          <span>{card.tag}</span>
+                        </span>
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold/40 bg-navy/90 text-gold-light shadow-md backdrop-blur-sm transition-colors group-hover:bg-gold group-hover:text-navy-deep">
+                          <Icon size={18} />
+                        </span>
+                      </div>
                     </Link>
+                  )}
+
+                  <div className="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-7">
+                    <div>
+                      <h3 className="mb-2 font-serif text-2xl font-semibold text-navy">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-slate-600">{card.summary}</p>
+                    </div>
+
+                    <div>
+                      <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-background-light p-4 sm:grid-cols-2">
+                        <div>
+                          <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-slate-500">
+                            Minimum Ticket
+                          </span>
+                          <span className="mt-0.5 block text-xs font-bold text-navy">
+                            {card.minimum}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-[0.68rem] font-bold uppercase tracking-wider text-slate-500">
+                            Horizon
+                          </span>
+                          <span className="mt-0.5 block text-xs font-bold text-navy">
+                            {card.horizon}
+                          </span>
+                        </div>
+                      </div>
+
+                      <Link
+                        to={card.to}
+                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-navy transition-colors group-hover:text-gold"
+                      >
+                        <span>Explore Mandate Details</span>
+                        <ArrowRight
+                          size={15}
+                          className="text-gold transition-transform group-hover:translate-x-1"
+                        />
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -512,6 +532,30 @@ export default function Home() {
               </p>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* 5. Investor Education & SIP Perspectives */}
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="Investor Awareness & SIP Desk"
+            title="Goal-Driven SIP Perspectives"
+            description="Visual reminders for long-term wealth discipline—covering retirement independence, early compounding, and life-stage goal planning."
+          />
+          <SipCampaignGallery />
+        </div>
+      </section>
+
+      {/* 6. Verified Credentials & Industry Recognition */}
+      <section className="border-t border-slate-200 bg-slate-100/80 py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="Verified Standing & Honors"
+            title="AMFI, NISM & Industry Recognition"
+            description={`Backed by active AMFI (${ADVISOR_DATA.arnNumber}) and NISM Series V-A regulatory credentials alongside industry awards earned across a decade of client service.`}
+          />
+          <CredentialsShowcase variant="home" />
         </div>
       </section>
     </div>

@@ -1,3 +1,16 @@
+import bannerRetirementImg from '../assets/Banner1.jpeg';
+import bannerEarlyBirdImg from '../assets/Banner2.jpeg';
+import bannerSipRoadImg from '../assets/banner3.jpeg';
+import prudentPlaqueImg from '../assets/certificate1.jpeg';
+import nismCertImg from '../assets/certificate2.jpeg';
+import amfiIdCardImg from '../assets/image.jpeg';
+import starAchieverTrophyImg from '../assets/troffi.jpeg';
+import visitingCardImg from '../assets/VisitingCard.jpeg';
+import servicePmsImg from '../assets/service-pms.jpg';
+import serviceAifGiftImg from '../assets/service-aif-gift.jpg';
+import serviceMutualFundsImg from '../assets/service-mutual-funds.jpg';
+import serviceOtherWealthImg from '../assets/service-other-wealth.jpg';
+
 export const ADVISOR_DATA = {
   brandName: 'Aniruddha Das',
   advisorName: 'Aniruddha Das',
@@ -10,6 +23,9 @@ export const ADVISOR_DATA = {
   establishedYear: '2011',
   foundedLabel: 'April 2011',
   experienceYears: '15+ Years',
+  arnNumber: 'ARN-84224',
+  euinNumber: 'E069712',
+  arnValidity: '01-Oct-2026 to 30-Sep-2029',
   arnAllottedYear: '2012',
   arnYear: '2012',
   arnAuthority: 'National Institute of Securities Markets (NISM)',
@@ -53,10 +69,10 @@ export const TRUST_METRICS = [
   },
   {
     id: 'amfi',
-    value: 'ARN Allotted 2012',
+    value: 'ARN-84224 (2012)',
     label: 'National Institute of Securities Markets (NISM)',
     detail:
-      'AMFI-registered Mutual Fund Distributor adhering to SEBI & AMFI investor-first compliance standards.',
+      'AMFI-registered Mutual Fund Distributor (EUIN: E069712) adhering to SEBI & AMFI investor-first compliance standards.',
   },
   {
     id: 'msme',
@@ -72,6 +88,9 @@ export const SOLUTIONS = [
     id: 'pms',
     category: 'Bespoke HNI Equity & Debt',
     title: 'Portfolio Management Services (PMS)',
+    image: servicePmsImg,
+    imageAlt:
+      'Institutional crystalline equity growth bars and gold portfolio structure representing Portfolio Management Services (PMS)',
     shortDesc:
       'Concentrated, actively managed equity and debt portfolios tailored for High Net-Worth Individuals (HNIs) seeking alpha generation and direct stock ownership.',
     minimumInvestment: '₹50 Lakhs (SEBI Statutory Minimum)',
@@ -91,6 +110,9 @@ export const SOLUTIONS = [
     id: 'aif-gift',
     category: 'Alternatives & Global IFSC',
     title: 'Alternative Investment Funds (AIF) & GIFT City Solutions',
+    image: serviceAifGiftImg,
+    imageAlt:
+      'Golden faceted globe connected to institutional financial towers representing AIF and GIFT City global IFSC wealth solutions',
     shortDesc:
       'Category I, II, and III AIFs alongside GIFT City (IFSC) outbound and inbound fund opportunities for global diversification, NRI wealth structuring, and institutional-grade strategies.',
     minimumInvestment: '₹1 Crore (Domestic SEBI AIF) • USD $150,000 (GIFT City IFSC)',
@@ -110,6 +132,9 @@ export const SOLUTIONS = [
     id: 'mutual-funds',
     category: 'Core Goal-Based Investing',
     title: 'Mutual Funds & SIPs',
+    image: serviceMutualFundsImg,
+    imageAlt:
+      'Ascending gold coin columns, compounding growth arc, and frosted glass capsules representing Mutual Funds and SIPs',
     shortDesc:
       'Goal-based Systematic Investment Plans (SIP), Systematic Transfer Plans (STP), SWP for retirement cashflow, and tax-saving ELSS funds across top AMCs.',
     minimumInvestment: '₹500 / month (SIP) or ₹5,000 (Lumpsum)',
@@ -129,6 +154,9 @@ export const SOLUTIONS = [
     id: 'other-wealth',
     category: 'Fixed Income, Gold & Allocation',
     title: 'Other Investment Products',
+    image: serviceOtherWealthImg,
+    imageAlt:
+      'Gold bullion bars, brass-and-glass protection shield, and treasury blocks representing fixed-income bonds, gold, and capital preservation products',
     shortDesc:
       'Fixed-income bonds, capital gain bonds, sovereign gold bonds/ETFs, and holistic asset-allocation instruments designed to anchor portfolio stability.',
     minimumInvestment: '₹1,000 to ₹10,000+ (Instrument Dependent)',
@@ -203,3 +231,97 @@ export const PHILOSOPHY_PILLARS = [
       'Client documentation, KYC records, and financial disclosures are handled with strict confidentiality and transparent regulatory compliance.',
   },
 ];
+
+export const CREDENTIAL_DOCUMENTS = [
+  {
+    id: 'amfi-card',
+    image: amfiIdCardImg,
+    badge: 'AMFI Registration',
+    title: 'AMFI Mutual Fund Distributor Identity Card (ARN-84224)',
+    subtitle: 'EUIN: E069712 • Valid: 01-Oct-2026 to 30-Sep-2029',
+    description:
+      'Official Association of Mutual Funds in India (AMFI) registration card confirming active ARN-84224 and EUIN E069712 standing.',
+    alt: 'Official AMFI Registration Card for Aniruddha Das showing ARN-84224 and EUIN E069712',
+  },
+  {
+    id: 'nism-cert',
+    image: nismCertImg,
+    badge: 'NISM Series V-A',
+    title: 'NISM Mutual Fund Distributors Certification',
+    subtitle: 'CPE Kolkata • Enrollment No. 2603024167 • Valid till 30-Sep-2029',
+    description:
+      'National Institute of Securities Markets (NISM) Series V-A Continuing Professional Education certificate compliant with SEBI 2007 regulations.',
+    alt: 'NISM Series V-A Mutual Fund Distributors Certificate issued to Aniruddha Das',
+  },
+];
+
+export const RECOGNITION_AWARDS = [
+  {
+    id: 'prudent-loyalty-2018',
+    image: prudentPlaqueImg,
+    badge: 'Annual Convention • Mumbai 2018',
+    title: 'Prudent Loyalty Club — Certificate of Appreciation',
+    subtitle: 'Kolkata Branch • 2017–18 Qualification',
+    description:
+      'Awarded at the Prudent Annual Convention in Mumbai (2018) for outstanding contribution and qualification in the Prudent Loyalty Club 2017–18.',
+    alt: 'Prudent Loyalty Club 2017-18 Certification of Appreciation wooden plaque presented to Aniruddha Das',
+  },
+  {
+    id: 'star-achievers-2024',
+    image: starAchieverTrophyImg,
+    badge: 'Star of the Month • July 2024',
+    title: 'Prudent & FundzBazar Star Achievers Trophy (MF)',
+    subtitle: 'Kolkata-Mudiyali Branch • July 2024',
+    description:
+      'Recognized as Star Achievers – Mutual Funds (Star of the Month, July 2024) by Prudent & FundzBazar for consistent investor servicing.',
+    alt: 'Prudent FundzBazar Star Achievers MF July 2024 trophy awarded to Aniruddha Das',
+  },
+];
+
+export const SIP_CAMPAIGN_BANNERS = [
+  {
+    id: 'retirement-sip',
+    image: bannerRetirementImg,
+    eyebrow: 'Retirement Readiness',
+    title: 'Retirement Is a Goal You Can’t Take a Loan For',
+    description:
+      'Build an independent retirement corpus early through disciplined monthly SIPs so your post-retirement lifestyle stays financially secure.',
+    ctaLabel: 'Plan Retirement Goal',
+    ctaTo: '/calculators',
+    alt: 'Retirement is a goal for which you cannot take a loan - Start Your SIP Today poster by Aniruddha Das ARN-84224',
+  },
+  {
+    id: 'early-bird-sip',
+    image: bannerEarlyBirdImg,
+    eyebrow: 'Power of Compounding',
+    title: 'Be an Early Bird — Start Your SIP Early',
+    description:
+      'Time in the market beats timing the market. Starting SIPs early harnesses exponential compounding across equity market cycles.',
+    ctaLabel: 'Model SIP Compounding',
+    ctaTo: '/calculators',
+    alt: 'Be an Early Bird by starting SIP at an early age compounding poster by Aniruddha Das ARN-84224',
+  },
+  {
+    id: 'sip-road-to-wealth',
+    image: bannerSipRoadImg,
+    eyebrow: 'Life-Stage Roadmap',
+    title: 'Your SIP: The Road to Structured Wealth',
+    description:
+      'Align systematic monthly investing with every major milestone—Emergency Fund, Home, Marriage, Travel, and Retirement.',
+    ctaLabel: 'Explore Mutual Funds & SIPs',
+    ctaTo: '/services#mutual-funds',
+    alt: 'Your SIP The Road to Wealth life goals poster by Aniruddha Das ARN-84224',
+  },
+];
+
+export const VISITING_CARD_ASSET = {
+  id: 'visiting-card',
+  image: visitingCardImg,
+  badge: 'Official Business Card',
+  title: 'Aniruddha Das — Official Visiting Card',
+  subtitle: 'Kestopur, Kolkata • +91 9804316879 • dasaniruddha.1968@gmail.com',
+  description:
+    'Save or inspect our official advisory desk card with direct phone, email, and Kestopur Rabindrapally office address.',
+  downloadName: 'Aniruddha-Das-Financial-Advisor-Visiting-Card.jpeg',
+  alt: 'Official Visiting Card for Aniruddha Das Financial Advisor in Kestopur Kolkata',
+};

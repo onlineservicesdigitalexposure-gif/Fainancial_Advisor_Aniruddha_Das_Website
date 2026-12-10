@@ -16,6 +16,7 @@ import {
   PHILOSOPHY_PILLARS,
 } from '../data/advisorData';
 import { PageBanner, SectionHeader } from '../components/ui/SectionPrimitives';
+import CredentialsShowcase from '../components/ui/CredentialsShowcase';
 
 export default function About() {
   const [activeMilestone, setActiveMilestone] = useState(LEGACY_MILESTONES.length - 1);
@@ -106,7 +107,11 @@ export default function About() {
                     AMFI &amp; NISM Registration
                   </div>
                   <div className="font-bold text-navy">
-                    ARN Registered Mutual Fund Distributor (Allotted {ADVISOR_DATA.arnAllottedYear} via NISM)
+                    {ADVISOR_DATA.arnNumber} • EUIN {ADVISOR_DATA.euinNumber} (Allotted{' '}
+                    {ADVISOR_DATA.arnAllottedYear} via NISM)
+                  </div>
+                  <div className="mt-0.5 text-xs text-slate-500">
+                    Validity: {ADVISOR_DATA.arnValidity}
                   </div>
                 </div>
               </div>
@@ -166,6 +171,21 @@ export default function About() {
               </a>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Verified Certifications & Industry Awards Showcase */}
+      <section
+        id="credentials"
+        className="scroll-mt-24 border-t border-slate-200 bg-background-light py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="Credentials & Accolades"
+            title="Official Registrations, Certificates & Awards"
+            description="Inspect our active AMFI ARN-84224 registration card, NISM Series V-A certification, and industry recognition plaques awarded for long-term investor service."
+          />
+          <CredentialsShowcase variant="about" />
         </div>
       </section>
 
