@@ -433,7 +433,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Interactive Mini SIP Preview Banner */}
+      {/* 4. Investor Education & SIP Perspectives */}
+      <section className="border-b border-slate-200 py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="Investor Awareness & SIP Desk"
+            title="Goal-Driven SIP Perspectives"
+            description="Visual reminders for long-term wealth discipline—covering retirement independence, early compounding, and life-stage goal planning."
+          />
+          <SipCampaignGallery />
+        </div>
+      </section>
+
+      {/* 5. Interactive Mini SIP Preview Banner */}
       <section className="border-b border-slate-200 bg-slate-100/80 py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <motion.div
@@ -535,20 +547,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Investor Education & SIP Perspectives */}
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <SectionHeader
-            eyebrow="Investor Awareness & SIP Desk"
-            title="Goal-Driven SIP Perspectives"
-            description="Visual reminders for long-term wealth discipline—covering retirement independence, early compounding, and life-stage goal planning."
-          />
-          <SipCampaignGallery />
-        </div>
-      </section>
-
       {/* 6. Verified Credentials & Industry Recognition */}
-      <section className="border-t border-slate-200 bg-slate-100/80 py-16 lg:py-20">
+      <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <SectionHeader
             eyebrow="Verified Standing & Honors"

@@ -124,11 +124,25 @@ export default function Footer() {
           <p className="text-xs leading-relaxed text-slate-200/60">
             {ADVISOR_DATA.extendedComplianceNote}
           </p>
-          <div className="mt-2 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-3.5 text-xs text-slate-200/50">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-3.5 text-xs text-slate-200/50">
             <span>
               © {CURRENT_YEAR} {ADVISOR_DATA.fullTitle}. Established {ADVISOR_DATA.establishedYear}.
             </span>
-            <span>Udyam Reg: {ADVISOR_DATA.udyamNumber}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>Udyam Reg: {ADVISOR_DATA.udyamNumber}</span>
+              <span className="hidden text-white/20 sm:inline" aria-hidden="true">•</span>
+              <span>
+                Design &amp; Developed by{' '}
+                <a
+                  href="https://www.teamdeoskolkata.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-gold-light/85 transition-colors hover:text-gold-light hover:underline"
+                >
+                  Digital Exposure Online Services
+                </a>
+              </span>
+            </div>
           </div>
         </div>
       </div>
